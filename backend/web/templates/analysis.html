@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+
+{% block title %}股票分析 - 股票选股系统{% endblock %}
+
+{% block content %}
+&lt;div class="page-header"&gt;
+    &lt;h1&gt;股票分析&lt;/h1&gt;
+    &lt;div class="search-bar"&gt;
+        &lt;input type="text" id="stock-input" placeholder="输入股票代码或名称，如 600039 或 四川路桥"&gt;
+        &lt;button id="search-btn" class="btn btn-primary"&gt;查询&lt;/button&gt;
+        &lt;button id="add-watchlist-btn" class="btn btn-secondary"&gt;加自选&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="analysis-layout"&gt;
+    &lt;!-- K线图区 --&gt;
+    &lt;div class="chart-section"&gt;
+        &lt;div class="chart-toolbar"&gt;
+            &lt;div class="period-selector"&gt;
+                &lt;button class="period-btn active" data-period="day"&gt;日K&lt;/button&gt;
+                &lt;button class="period-btn" data-period="week"&gt;周K&lt;/button&gt;
+                &lt;button class="period-btn" data-period="month"&gt;月K&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div id="kline-chart" class="chart-container"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- 信息面板区 --&gt;
+    &lt;div class="info-panel"&gt;
+        &lt;div class="stock-info"&gt;
+            &lt;h3 id="stock-name"&gt;请选择股票&lt;/h3&gt;
+            &lt;div class="price-display"&gt;
+                &lt;span class="current-price" id="current-price"&gt;--&lt;/span&gt;
+                &lt;span class="price-change" id="price-change"&gt;--&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;table class="info-table"&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;开盘价&lt;/td&gt;
+                    &lt;td id="open-price"&gt;--&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;最高价&lt;/td&gt;
+                    &lt;td id="high-price"&gt;--&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;最低价&lt;/td&gt;
+                    &lt;td id="low-price"&gt;--&lt;/td&gt;
+                &lt;/tr&gt;
+                &lt;tr&gt;
+                    &lt;td&gt;成交量&lt;/td&gt;
+                    &lt;td id="volume"&gt;--&lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/table&gt;
+        &lt;/div&gt;
+
+        &lt;div class="indicator-selector"&gt;
+            &lt;h4&gt;技术指标&lt;/h4&gt;
+            &lt;div class="indicator-buttons"&gt;
+                &lt;button class="indicator-btn" data-indicator="macd"&gt;MACD&lt;/button&gt;
+                &lt;button class="indicator-btn" data-indicator="kdj"&gt;KDJ&lt;/button&gt;
+                &lt;button class="indicator-btn" data-indicator="rsi"&gt;RSI&lt;/button&gt;
+                &lt;button class="indicator-btn" data-indicator="boll"&gt;BOLL&lt;/button&gt;
+                &lt;button class="indicator-btn" data-indicator="cci"&gt;CCI&lt;/button&gt;
+                &lt;button class="indicator-btn" data-indicator="wr"&gt;WR&lt;/button&gt;
+                &lt;button class="indicator-btn" data-indicator="obv"&gt;OBV&lt;/button&gt;
+                &lt;button class="indicator-btn" data-indicator="dmi"&gt;DMI&lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- 指标子图区 --&gt;
+&lt;div class="indicator-chart-section"&gt;
+    &lt;div id="indicator-chart" class="chart-container"&gt;&lt;/div&gt;
+&lt;/div&gt;
+{% endblock %}
+
+{% block extra_js %}
+&lt;script src="/static/js/analysis.js"&gt;&lt;/script&gt;
+{% endblock %}
