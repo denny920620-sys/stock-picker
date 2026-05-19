@@ -1,0 +1,49 @@
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;{% block title %}股票选股系统{% endblock %}&lt;/title&gt;
+    &lt;link rel="stylesheet" href="/static/css/style.css"&gt;
+    {% block extra_css %}{% endblock %}
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- 顶部导航栏 --&gt;
+    &lt;nav class="navbar"&gt;
+        &lt;div class="nav-container"&gt;
+            &lt;div class="nav-brand"&gt;
+                &lt;span class="brand-logo"&gt;📈&lt;/span&gt;
+                &lt;span class="brand-text"&gt;股票选股系统&lt;/span&gt;
+            &lt;/div&gt;
+            &lt;ul class="nav-menu"&gt;
+                &lt;li&gt;&lt;a href="/" class="{% if active_page == 'index' %}active{% endif %}"&gt;首页&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/analysis" class="{% if active_page == 'analysis' %}active{% endif %}"&gt;股票分析&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/screener" class="{% if active_page == 'screener' %}active{% endif %}"&gt;选股结果&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/portfolio" class="{% if active_page == 'portfolio' %}active{% endif %}"&gt;组合监控&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/backtest" class="{% if active_page == 'backtest' %}active{% endif %}"&gt;回测分析&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+            &lt;div class="nav-status"&gt;
+                &lt;span id="connection-status" class="status-dot status-disconnected"&gt;&lt;/span&gt;
+                &lt;span class="status-text"&gt;未连接&lt;/span&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+    &lt;!-- 主内容区 --&gt;
+    &lt;main class="main-content"&gt;
+        {% block content %}{% endblock %}
+    &lt;/main&gt;
+
+    &lt;!-- 页脚 --&gt;
+    &lt;footer class="footer"&gt;
+        &lt;p&gt;&amp;copy; 2026 股票选股系统 - 仅供学习研究使用&lt;/p&gt;
+    &lt;/footer&gt;
+
+    &lt;!-- 基础脚本 --&gt;
+    &lt;script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"&gt;&lt;/script&gt;
+    &lt;script src="https://cdn.jsdelivr.net/npm/socket.io-client@4.7.2/dist/socket.io.min.js"&gt;&lt;/script&gt;
+    &lt;script src="/static/js/main.js"&gt;&lt;/script&gt;
+    {% block extra_js %}{% endblock %}
+&lt;/body&gt;
+&lt;/html&gt;
