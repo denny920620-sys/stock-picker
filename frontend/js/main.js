@@ -1,47 +1,13 @@
-
 /**
- * 股票选股系统 - 通用 JavaScript
+ * 股票选股系统 - 简化版 JavaScript（不依赖WebSocket）
  */
-
-// 全局变量
-let socket = null;
 
 // 页面加载完成后初始化
 document.addEventListener('DOMContentLoaded', function() {
-    initSocket();
+    console.log('页面加载完成');
+    // 更新连接状态为模拟已连接
+    updateConnectionStatus(true);
 });
-
-/**
- * 初始化 Socket.io 连接
- */
-function initSocket() {
-    // 连接到 Socket.io 服务器
-    socket = io();
-
-    // 连接成功
-    socket.on('connect', function() {
-        console.log('WebSocket 连接成功');
-        updateConnectionStatus(true);
-    });
-
-    // 连接断开
-    socket.on('disconnect', function() {
-        console.log('WebSocket 连接断开');
-        updateConnectionStatus(false);
-    });
-
-    // 连接错误
-    socket.on('error', function(error) {
-        console.error('WebSocket 错误:', error);
-        updateConnectionStatus(false);
-    });
-
-    // 系统通知
-    socket.on('system_notice', function(data) {
-        console.log('系统通知:', data);
-        showNotification(data.message, 'info');
-    });
-}
 
 /**
  * 更新连接状态显示
@@ -50,10 +16,10 @@ function updateConnectionStatus(connected) {
     const statusDot = document.getElementById('connection-status');
     const statusText = document.querySelector('.status-text');
 
-    if (statusDot &amp;&amp; statusText) {
+    if (statusDot && statusText) {
         if (connected) {
             statusDot.className = 'status-dot status-connected';
-            statusText.textContent = '已连接';
+            statusText.textContent = '就绪';
         } else {
             statusDot.className = 'status-dot status-disconnected';
             statusText.textContent = '未连接';
@@ -62,17 +28,33 @@ function updateConnectionStatus(connected) {
 }
 
 /**
- * 显示通知（简单实现，后续可优化为弹窗）
+ * 显示通知
  */
 function showNotification(message, type = 'info') {
     console.log(`[${type}] ${message}`);
 
-    // 简单的浏览器通知
-    if (Notification &amp;&amp; Notification.permission === 'granted') {
-        new Notification('股票选股系统', {
-            body: message
-        });
-    }
+    // 创建简单的通知元素
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 80px;
+        right: 20px;
+        padding: 15px 20px;
+        background: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
+        color: white;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        z-index: 1000;
+        animation: slideIn 0.3s ease;
+    `;
+    notification.textContent = message;
+
+    document.body.appendChild(notification);
+
+    setTimeout(() => {
+        notification.style.animation = 'slideOut 0.3s ease';
+        setTimeout(() => notification.remove(), 300);
+    }, 3000);
 }
 
 /**
@@ -80,7 +62,9 @@ function showNotification(message, type = 'info') {
  */
 function formatNumber(num, decimals = 2) {
     if (num === null || num === undefined) return '--';
-    return num.toFixed(decimals);
+    if (typeof num !== 'number') num = Number(num);
+    if (isNaN(num)) return '--';
+    return num.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
 /**
@@ -88,7 +72,7 @@ function formatNumber(num, decimals = 2) {
  */
 function formatCurrency(num, decimals = 2) {
     if (num === null || num === undefined) return '--';
-    return '¥' + num.toFixed(decimals);
+    return '¥' + formatNumber(num, decimals);
 }
 
 /**
@@ -96,6 +80,21 @@ function formatCurrency(num, decimals = 2) {
  */
 function formatPercent(num, decimals = 2) {
     if (num === null || num === undefined) return '--';
-    const prefix = num &gt;= 0 ? '+' : '';
-    return prefix + (num * 100).toFixed(decimals) + '%';
+    if (typeof num !== 'number') num = Number(num);
+    const prefix = num >= 0 ? '+' : '';
+    return prefix + num.toFixed(decimals) + '%';
 }
+
+// 添加CSS动画
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes slideIn {
+        from { transform: translateX(100%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideOut {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(100%); opacity: 0; }
+    }
+`;
+document.head.appendChild(style);
